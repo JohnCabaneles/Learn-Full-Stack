@@ -1,6 +1,7 @@
 "use client";
 
-import { useDeferredValue, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
+import { CodeEditor } from "@/components/code-editor";
 
 type Tab = "html" | "css" | "js";
 type Starter = { html?: string; css?: string; js?: string };
@@ -38,29 +39,12 @@ export function Lab({
   const deferredSrc = useDeferredValue(src);
   const srcDoc = useMemo(() => combine(deferredSrc), [deferredSrc]);
 
-  const taRef = useRef<HTMLTextAreaElement>(null);
-
   function update(tab: Tab, value: string) {
     setSrc((prev) => ({ ...prev, [tab]: value }));
   }
 
   function reset() {
     setSrc({ html, css, js });
-  }
-
-  // Tab key inserts spaces instead of moving focus (within the editor).
-  function onKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {
-    if (e.key !== "Tab") return;
-    e.preventDefault();
-    const ta = e.currentTarget;
-    const { selectionStart: s, selectionEnd: end, value } = ta;
-    const insert = "  ";
-    const next = value.slice(0, s) + insert + value.slice(end);
-    update(active, next);
-    // Restore caret after React re-renders.
-    requestAnimationFrame(() => {
-      ta.selectionStart = ta.selectionEnd = s + insert.length;
-    });
   }
 
   return (
@@ -104,16 +88,13 @@ export function Lab({
               </button>
             ))}
           </div>
-          <textarea
-            ref={taRef}
-            value={src[active] ?? ""}
-            onChange={(e) => update(active, e.target.value)}
-            onKeyDown={onKeyDown}
-            spellCheck={false}
-            wrap="off"
-            className="block h-72 w-full resize-y overflow-auto bg-[#0b1120] px-4 py-3 font-mono text-[13px] leading-relaxed text-slate-200 outline-none placeholder:text-slate-600 focus:bg-[#0a0f1d]"
-            aria-label={`${active} source`}
-          />
+          <div className="h-72 overflow-auto bg-[#0b1120]">
+            <CodeEditor
+              value={src[active] ?? ""}
+              onValueChange={(v) => update(active, v)}
+              lang={active}
+            />
+          </div>
         </div>
 
         {/* Preview */}

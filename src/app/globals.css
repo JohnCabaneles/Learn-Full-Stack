@@ -39,6 +39,93 @@ body {
   background: rgba(56, 189, 248, 0.3);
 }
 
+/* ----------------------------------------------------------- */
+/* CodeEditor (react-simple-code-editor + Prism)                */
+/* The textarea sits invisibly over a syntax-highlighted <pre>. */
+/* ----------------------------------------------------------- */
+.code-editor-textarea {
+  outline: none;
+  background: transparent !important;
+  /* react-simple-code-editor makes this transparent text + caret;
+     we just need to keep the colors quiet so they don't clash. */
+  color: transparent !important;
+  caret-color: #67e8f9; /* cyan-300 — visible against any token color */
+  -webkit-text-fill-color: transparent;
+}
+.code-editor-textarea::selection {
+  background: rgba(56, 189, 248, 0.35);
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+}
+.code-editor-pre {
+  margin: 0;
+  background: transparent !important;
+}
+
+/* Prism token colors — a small, readable palette tuned to the site. */
+.token.comment,
+.token.prolog,
+.token.cdata {
+  color: #64748b; /* slate-500 */
+  font-style: italic;
+}
+.token.punctuation {
+  color: #94a3b8; /* slate-400 */
+}
+.token.tag {
+  color: #f472b6; /* pink-400 — HTML element names */
+}
+.token.tag .token.punctuation {
+  color: #94a3b8;
+}
+.token.attr-name {
+  color: #fbbf24; /* amber-400 */
+}
+.token.attr-value,
+.token.string {
+  color: #6ee7b7; /* emerald-300 */
+}
+.token.atrule,
+.token.keyword {
+  color: #c4b5fd; /* violet-300 */
+}
+.token.boolean,
+.token.number {
+  color: #67e8f9; /* cyan-300 */
+}
+.token.property,
+.token.selector {
+  color: #93c5fd; /* sky-300 */
+}
+.token.function,
+.token.class-name {
+  color: #fcd34d; /* amber-300 */
+}
+.token.operator {
+  color: #cbd5e1; /* slate-300 */
+}
+.token.regex,
+.token.important,
+.token.builtin {
+  color: #f9a8d4; /* pink-300 */
+}
+.token.url {
+  color: #67e8f9;
+}
+.token.entity {
+  color: #94a3b8;
+}
+.token.deleted {
+  color: #fda4af; /* rose-300 */
+}
+.token.inserted {
+  color: #6ee7b7;
+}
+.token.important,
+.token.bold {
+  font-weight: 600;
+}
+
 * {
   scrollbar-width: thin;
   scrollbar-color: #334155 transparent;

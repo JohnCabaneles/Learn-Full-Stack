@@ -1,6 +1,7 @@
 "use client";
 
-import { useDeferredValue, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
+import { CodeEditor } from "@/components/code-editor";
 
 type Tab = "html" | "css" | "js";
 type Starter = { html?: string; css?: string; js?: string; hint?: string };
@@ -33,26 +34,12 @@ export function PracticePane({ starter }: { starter: Starter }) {
   const deferredSrc = useDeferredValue(src);
   const srcDoc = useMemo(() => combine(deferredSrc), [deferredSrc]);
 
-  const taRef = useRef<HTMLTextAreaElement>(null);
-
   function update(tab: Tab, value: string) {
     setSrc((prev) => ({ ...prev, [tab]: value }));
   }
 
   function reset() {
     setSrc({ html: starter.html, css: starter.css, js: starter.js });
-  }
-
-  function onKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {
-    if (e.key !== "Tab") return;
-    e.preventDefault();
-    const ta = e.currentTarget;
-    const { selectionStart: s, selectionEnd: end, value } = ta;
-    const insert = "  ";
-    update(active, value.slice(0, s) + insert + value.slice(end));
-    requestAnimationFrame(() => {
-      ta.selectionStart = ta.selectionEnd = s + insert.length;
-    });
   }
 
   return (
@@ -98,16 +85,13 @@ export function PracticePane({ starter }: { starter: Starter }) {
             </button>
           ))}
         </div>
-        <textarea
-          ref={taRef}
-          value={src[active] ?? ""}
-          onChange={(e) => update(active, e.target.value)}
-          onKeyDown={onKeyDown}
-          spellCheck={false}
-          wrap="off"
-          aria-label={`${active} source`}
-          className="block min-h-[8rem] w-full flex-1 resize-none overflow-auto bg-[#0b1120] px-3 py-2 font-mono text-[12.5px] leading-relaxed text-slate-200 outline-none focus:bg-[#0a0f1d]"
-        />
+        <div className="min-h-[8rem] flex-1 overflow-auto bg-[#0b1120]">
+          <CodeEditor
+            value={src[active] ?? ""}
+            onValueChange={(v) => update(active, v)}
+            lang={active}
+          />
+        </div>
       </div>
 
       {/* Preview */}
