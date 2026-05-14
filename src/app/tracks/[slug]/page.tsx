@@ -37,7 +37,7 @@ export default async function TrackPage({
   const firstLesson = track.modules[0]?.lessons[0];
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
       {/* Breadcrumb */}
       <nav className="text-sm text-slate-500">
         <Link href="/" className="hover:text-slate-300">

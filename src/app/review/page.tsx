@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function ReviewPage() {
   return (
-    <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       <nav className="text-sm text-slate-500">
         <Link href="/" className="hover:text-slate-300">
           Home

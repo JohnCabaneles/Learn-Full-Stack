@@ -29,6 +29,8 @@ export type Lesson = {
   body: Block[];
   /** Optional end-of-lesson recap — 2-4 short bullets for active recall. */
   recap?: string[];
+  /** Optional starter for the side practice pane. If unset, a per-track default is used. */
+  practice?: { html?: string; css?: string; js?: string; hint?: string };
 };
 
 export type Project = {
@@ -5394,6 +5396,118 @@ export function lessonLevel(lesson: Lesson): Level {
 /** A module's tier, falling back to "Basics" when not set. */
 export function moduleLevel(mod: Module): Level {
   return mod.level ?? "Basics";
+}
+
+/** Returns the starter (and an optional hint) for the side practice pane,
+ *  using `lesson.practice` if set, otherwise a per-track default. */
+export function getLessonPractice(
+  lesson: Lesson,
+  track: Track,
+): {
+  html?: string;
+  css?: string;
+  js?: string;
+  hint?: string;
+} {
+  if (lesson.practice) return lesson.practice;
+  // Track-flavored defaults. Every track gets an HTML/CSS/JS scratch space —
+  // even Python/SQL/etc. — because having a place to tinker beats nothing.
+  // Tracks whose primary language doesn't run in the browser also include a
+  // "use this external playground" hint.
+  switch (track.slug) {
+    case "html-css":
+      return {
+        html: `<h1>Hello, web</h1>
+<p>Edit me — the preview updates as you type.</p>
+<button>Try styling me</button>`,
+        css: `body { font: 16px/1.5 system-ui, sans-serif; padding: 1.5rem; color: #0f172a; }
+h1 { color: #0ea5e9; margin: 0 0 .5rem; }
+button { font: inherit; padding: .5rem 1rem; border-radius: .375rem; cursor: pointer; }`,
+      };
+    case "javascript":
+      return {
+        html: `<div id="out"></div>`,
+        css: `body { font: 14px/1.5 system-ui, sans-serif; padding: 1.5rem; }
+#out { white-space: pre-wrap; }`,
+        js: `// Scratch space for the lesson. Whatever you log shows up below.
+const out = document.querySelector("#out");
+
+function log(...args) {
+  out.textContent += args.map(String).join(" ") + "\\n";
+}
+
+log("Hello from JS!");
+log(2 + 2);`,
+      };
+    case "typescript":
+      return {
+        html: `<div id="out"></div>`,
+        css: `body { font: 14px/1.5 system-ui, sans-serif; padding: 1.5rem; }
+#out { white-space: pre-wrap; }`,
+        js: `// The browser runs JavaScript — strip types in your head as you go.
+// (For real TS practice, use https://stackblitz.com or the TypeScript Playground.)
+const out = document.querySelector("#out");
+const log = (...a) => (out.textContent += a.map(String).join(" ") + "\\n");
+
+log("TypeScript types are erased; this runs as JS.");`,
+        hint: "Browsers don't run TypeScript directly. For real TS, use the TypeScript Playground or StackBlitz.",
+      };
+    case "react":
+      return {
+        html: `<div id="root"></div>`,
+        css: `body { font: 14px/1.5 system-ui, sans-serif; padding: 1.5rem; }`,
+        js: `// JSX needs a build step — use StackBlitz/CodeSandbox for real React practice.
+// This scratch is plain DOM, useful for the underlying ideas.
+const root = document.querySelector("#root");
+root.innerHTML = "<h2>Click me to learn React</h2>";`,
+        hint: "JSX/React needs a build step. For real React, use StackBlitz (https://stackblitz.com/fork/react).",
+      };
+    case "nodejs":
+      return {
+        html: `<pre id="out"></pre>`,
+        css: `body { font: 13px/1.5 ui-monospace, SF Mono, Menlo, monospace; padding: 1.5rem; }`,
+        js: `// Node.js runs server-side — this is a JS scratch space for ideas.
+// For real Node practice, use https://stackblitz.com or run \`node\` locally.
+document.querySelector("#out").textContent = "Use \`node\` locally or StackBlitz for real Node.js.";`,
+        hint: "Node.js runs server-side. Use StackBlitz, Replit, or `node` locally to actually run server code.",
+      };
+    case "python":
+      return {
+        html: `<div style="font:14px/1.5 system-ui,sans-serif;padding:1.5rem;max-width:30rem;">
+  <p><strong>Python doesn't run in the browser.</strong></p>
+  <p style="color:#475569;">For real Python practice, use one of:</p>
+  <ul style="color:#475569;line-height:1.8;">
+    <li><a href="https://replit.com" target="_blank">Replit</a> — full Python online</li>
+    <li><a href="https://stackblitz.com" target="_blank">StackBlitz</a> — Python via WebContainers</li>
+    <li><a href="https://docs.python.org/3/tutorial/" target="_blank">python.org</a> — install locally</li>
+  </ul>
+  <p style="color:#475569;">This scratch is HTML/CSS/JS — handy for visualizing concepts.</p>
+</div>`,
+        hint: "Python doesn't run in the browser — use Replit, StackBlitz, or a local Python install.",
+      };
+    case "sql":
+      return {
+        html: `<div style="font:14px/1.5 system-ui,sans-serif;padding:1.5rem;max-width:30rem;">
+  <p><strong>SQL practice:</strong></p>
+  <ul style="color:#475569;line-height:1.8;">
+    <li><a href="https://sqliteonline.com" target="_blank">SQLite Online</a> — instant in-browser SQLite</li>
+    <li><a href="https://www.db-fiddle.com" target="_blank">DB Fiddle</a> — Postgres / MySQL / SQLite</li>
+    <li><a href="https://pg-sql.com" target="_blank">pg-sql.com</a> — Postgres playground</li>
+  </ul>
+  <p style="color:#475569;">This scratch is HTML/CSS/JS — handy for sketching schemas visually.</p>
+</div>`,
+        hint: "Run SQL at SQLite Online, DB Fiddle, or pg-sql.com.",
+      };
+    default:
+      // Supporting tracks (CLI, DevTools, APIs, Auth, Deployment, Testing) —
+      // generic scratch space.
+      return {
+        html: `<h2>Scratch space</h2>
+<p>HTML/CSS/JS playground — handy for trying small ideas alongside the lesson.</p>`,
+        css: `body { font: 15px/1.6 system-ui, sans-serif; padding: 1.5rem; color: #0f172a; }
+h2 { margin: 0 0 .5rem; }`,
+      };
+  }
 }
 
 export function allLessonRefs(track: Track): { trackSlug: string; lessonSlug: string }[] {

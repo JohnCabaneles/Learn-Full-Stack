@@ -17,7 +17,7 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative mx-auto max-w-6xl px-4 pt-16 pb-12 sm:px-6 sm:pt-24">
+      <section className="relative mx-auto max-w-7xl px-4 pt-16 pb-12 sm:px-6 sm:pt-24">
         <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-300">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
           {tracks.length} learning tracks · {totalLessons} lessons · code, quizzes &amp; progress tracking
@@ -68,7 +68,7 @@ export default function HomePage() {
       </section>
 
       {/* The path */}
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <div className="flex items-end justify-between gap-4">
           <div>
             <h2 className="text-2xl font-bold text-white">The recommended path</h2>
@@ -112,7 +112,7 @@ export default function HomePage() {
       </section>
 
       {/* Language & framework tracks */}
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <h2 className="text-2xl font-bold text-white">Language &amp; framework tracks</h2>
         <p className="mt-1 text-slate-400">
           Each track opens with a real intro module plus a roadmap of what comes next.
@@ -125,7 +125,7 @@ export default function HomePage() {
       </section>
 
       {/* Supporting skills tracks */}
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <div className="flex items-end justify-between gap-4">
           <div>
             <h2 className="text-2xl font-bold text-white">Skills that tie it all together</h2>
@@ -149,7 +149,7 @@ export default function HomePage() {
       </section>
 
       {/* How it works */}
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <h2 className="text-2xl font-bold text-white">How this site works</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {[
